@@ -18,7 +18,7 @@ const TITLE = translate({
 })
 const DESCRIPTION = translate({
   id: 'theme.project.description',
-  message: 'Código, criatividade e muita tentativa e erro. Seja bem-vindo(a) aos meus projetos!" 🎨💻🫡',
+  message: 'Código, criatividade e muita tentativa e erro. Seja bem-vindo(a) aos meus projetos! 🎨💻🫡',
 })
 
 type ProjectState = {

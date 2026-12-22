@@ -38,7 +38,7 @@ Procedimento inicial para utilizar o delta lake com MinIO
 
 Para facilitar é possível abrir essa pasta diretamente no VsCode, em seguida criar o arquivo: docker-compose.yml e colocar o seguinte código:
 
-```python
+```yaml
 version: "3.9"
 
 services:
@@ -107,10 +107,10 @@ networks:
 
 ```
 
-Com isso será possível criar os container do MinIO, Spark e Python com suas respectivas imagens.
+Com isso será possível criar os containers do MinIO, Spark e Python com suas respectivas imagens.
 Um adendo para o Python, é que ele não está instalado localmente, assim ele usará build do Dockerfile para instalar o pySpark toda vez que o container iniciar, pois ele usa a imagem bitnami/spark:latest  que já vem com o Java e Spark instalados:
 
-```jsx
+```docker
 FROM bitnami/spark:latest
 
 USER root
@@ -129,7 +129,7 @@ Se atentar com a compatibilidade das versões do PySpark e do Delta lake, pois a
 
 Outro adendo é com relação a seguinte parte do código:
 
-```jsx
+```yaml
 networks:
   spark-network:
     driver: bridge
@@ -139,44 +139,44 @@ Essa parte define a network dos serviços e para evitar erro todos devem utiliza
 abaixo estão alguns comandos para testar e realizar verificações da network
 Verificar se todos os contêineres estão na mesma rede:
 
-```jsx
+```bash
 docker network inspect spark-network
 ```
 
 Recriar os containers e a rede:
 O primeiro comando vai remover os contêineres existentes, volumes e órfãos (caso haja contêineres antigos que não estão mais sendo utilizados), e o segundo vai iniciar os contêineres novamente, criando a rede `spark-network`.
 
-```jsx
+```bash
 docker-compose down --volumes --remove-orphans
 ```
 
 Criar rede manualmente
 
-```jsx
+```bash
 docker network create spark-network
 ```
 
 Verificar redes existentes:
 
-```jsx
+```bash
 docker network ls
 ```
 
 Remover rede:
 
-```jsx
+```bash
 docker network rm spark-network
 ```
 
 verificar em quais redes os contêineres estão conectados:
 
-```jsx
+```bash
 docker ps --format '{{.Names}}: {{.Networks}}'
 ```
 
 Após criar a rede corretamente é necessário subir os containers novamente:
 
-```jsx
+```bash
 docker-compose up -d
 ```
 
@@ -184,36 +184,36 @@ Com esse comando os containers  definidos no arquivo docker serão iniciados.
 
 Caso os comandos e alterações na rede não funcione pode ser necessário reiniciar o docker
 
-```jsx
+```bash
 sudo systemctl restart docker
 ```
 
-```jsx
+```bash
 docker-compose down
 docker-compose up
 ```
 
 Quando realizar uma alteração no docker compose execute os seguintes comandos para reiniciar os containers para aplicar as alterações:
 
-```jsx
+```bash
 docker-compose down
 docker-compose up --build -d
 ```
 
 Reconstruir a imagem 
 
-```jsx
+```bash
 docker build -t spark-docker .
 ```
 
-Com a configurações feitas, vamos testar com um arquivo de teste utilizando pySpark
+Com as configurações feitas, vamos testar com um arquivo de teste utilizando pySpark
 
 ```python
 from pyspark.sql import SparkSession
 
 spark = SparkSession.builder \
     .appName("DeltaLakeMinIO") \
-    .config("spark.jars.packages", "io.delta:delta-spark_2.12:3.2.0") \
+    .config("spark.jars.packages", "io.delta:delta-spark_2.12:3.3.0") \
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
     .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog") \
     .config("spark.master", "spark://spark-master:7077") \
@@ -246,23 +246,25 @@ O código realiza a criação de um data frame com nome e id e em seguida format
 
 **Dica:** No MinIO, é necessário criar o bucket manualmente antes de salvar os dados.
 
-Então como ele esta configurando para salvar no “meu-bucket” é preciso criar o esse bucket no MinIO (talvez definir o acesso para público).
+Então como ele está configurando para salvar no “meu-bucket” é preciso criar esse bucket no MinIO (talvez definir o acesso para público).
 
-Para executar o código pyhon é necessário entrar no container
+Para executar o código python é necessário entrar no container
 
-```jsx
+```bash
 docker exec -it python bash
 ```
 
 Em seguida executar o script
 
-```jsx
+```bash
 python /app/teste_delta.py
 ```
 
 Adicionando novos dados
 
 ```python
+from delta.tables import DeltaTable
+
 delta_table_path = "s3a://meu-bucket/delta-table"
 
 delta_table = DeltaTable.forPath(spark, delta_table_path)
@@ -279,7 +281,7 @@ delta_table.toDF().show()
 
 ```
 
-Aqui utilizando o merge do delta ele irá fazer uma comparação de acordo com a chave id dos dados já inseridos com os novos. Caso seja dados novos ele irá adicionar, caso a chave id corresponda a algum id da tabela dado ele irá fazer o update desse dado nesse sendo de `Alice` para `Ana Alice` e `Bob` `Antonio` para `Bob Antonio Fernandes`.  Já o id 5 com o José será um novo dado introduzido na tabela.
+Aqui utilizando o merge do delta ele irá fazer uma comparação de acordo com a chave id dos dados já inseridos com os novos. Caso seja dados novos ele irá adicionar, caso a chave id corresponda a algum id da tabela dado ele irá fazer o update desse dado nesse caso de `Bob Antonio` para `Bob Antonio Fernandes`.  Já o id 11 com a Ana Clara será um novo dado introduzido na tabela.
 
 ```python
 delta_table = DeltaTable.forPath(spark, delta_table_path)
@@ -317,7 +319,7 @@ Ex com Versão 0:
     spark
     .read
     .format("delta")
-    .option("versionAsOf", 8)
+    .option("versionAsOf", 0)
     .load("s3a://meu-bucket/delta-table")
     .show()
 )

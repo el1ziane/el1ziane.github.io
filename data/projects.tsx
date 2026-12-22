@@ -1,7 +1,7 @@
 export const projects: Project[] = [
   {
     title: 'HortiControle',
-    description: 'Sistema desenvolvido para o estágio obrigatório da facultade de Engenharia de Software',
+    description: 'Sistema desenvolvido para o estágio obrigatório da faculdade de Engenharia de Software',
     preview: '/img/project/dashboard.png',
     website: 'blog/hortiControle',
     source: 'https://github.com/el1ziane/horti-angular',
