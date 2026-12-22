@@ -35,7 +35,7 @@ Ao escrever um parágrafo `<p></p>` em um arquivo HTML, é preciso observar:
         <p>Você pode escrever um parágrafo de
         qualquer jeito.
         Basta colocar tudo no meio do par
-        te tags &lt;p&gt; e &lt;/p&gt;
+        de tags &lt;p&gt; e &lt;/p&gt;
         </p>
         <p>Se precisar quebrar
             o texto em algum lugar

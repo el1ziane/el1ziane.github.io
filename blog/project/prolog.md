@@ -12,13 +12,13 @@ keywords: [prolog, matematica, homeworks]
 [GitHub](https://github.com/el1ziane/predicadosprolog)
 
 
-Neste post, vou compartilhar um trabalho que fiz na faculdade na disciplina de matemática discreta. Aqui vou explorar como o Prolog implementa a lógica de predicados de forma recursiva e como essa característica torna a linguagem util para problemas que envolvem inferências lógicas.
+Neste post, vou compartilhar um trabalho que fiz na faculdade na disciplina de matemática discreta. Aqui vou explorar como o Prolog implementa a lógica de predicados de forma recursiva e como essa característica torna a linguagem útil para problemas que envolvem inferências lógicas.
 
 ## Por que o Prolog é Considerado Recursivo? 🔄
 
-O Prolog tem uma definição recursiva porque suas regras podem se referir a si mesmas ou a outras regras, assim criando estruturas de programação onde as regras podem ser aplicadas repetidamente para resolver problemas de maneira iterativa, chamando a si mesmas em um processo de recursão. Dessa forma, quando utilizamos uma caso recursivo, sua regra é definida de modo que a chamada recursiva siga sobre uma lista menor do que a lista inicial, a recursão permite a resolução de problemas complexos de maneira simples.
+O Prolog tem uma definição recursiva porque suas regras podem se referir a si mesmas ou a outras regras, assim criando estruturas de programação onde as regras podem ser aplicadas repetidamente para resolver problemas de maneira iterativa, chamando a si mesmas em um processo de recursão. Dessa forma, quando utilizamos um caso recursivo, sua regra é definida de modo que a chamada recursiva siga sobre uma lista menor do que a lista inicial, a recursão permite a resolução de problemas complexos de maneira simples.
 
-## Fatos em Prolog: Por que Fato 1 e Fato 3? 🤔
+## Fatos em Prolog: Por que Fato 1 e Fato 4? 🤔
 Suponha que um banco de dados Prolog contém as seguintes informações:
 
 ```
@@ -68,16 +68,16 @@ veado
 veado
 ```
 
-Note que o peixe é listado duas vezes na resposta à última consulta, pois os peixes são comidos por ursos (fato 1) e por guaxinins (fato 3). Analogamente, veados são comidos por ursos e por linces.
+Note que o peixe é listado duas vezes na resposta à última consulta, pois os peixes são comidos por ursos (fato 1) e por guaxinins (fato 4). Analogamente, veados são comidos por ursos e por linces.
 
-Os fatos são essenciais para responder a consultas e tomar decisões com base nas regras, definidas no programa. Podemos defini-los como constantes que tornam os predicados verdadeiros, assim no banco de dados fornecido tanto o fato 1 quanto o fato 3 são chamados de fatos porque são declarações que afirmam relações entre objetos sem nenhuma condição.
-	Com isso pode-se explicar os fatos: 1 e 3 para exemplificar:
+Os fatos são essenciais para responder a consultas e tomar decisões com base nas regras, definidas no programa. Podemos defini-los como constantes que tornam os predicados verdadeiros, assim no banco de dados fornecido tanto o fato 1 quanto o fato 4 são chamados de fatos porque são declarações que afirmam relações entre objetos sem nenhuma condição.
+	Com isso pode-se explicar os fatos: 1 e 4 para exemplificar:
 ```
 come(urso, peixe)
 come(guaxinim, peixe)
 ```
 - Fato 1: come(urso, peixe). – Afirma que o urso come peixe.
-- Fato 3: come(guaxinim, peixe). – Afirma que o guaxinim também come peixe.
+- Fato 4: come(guaxinim, peixe). – Afirma que o guaxinim também come peixe.
 Desse modo, em todos os outros fatos do programa teremos sempre constantes com afirmações sobre os predicados.
 
 ## Definindo o Predicado predador 🦁

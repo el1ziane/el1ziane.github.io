@@ -12,7 +12,7 @@ keywords: [redes, ip, multicast, broadcast, sistemas, ipv4]
 
 ### IP e WIFI
 
-**IPV4** => 0.0.0/16
+**IPV4** => 0.0.0.0 a 255.255.255.255
 
 > **O que é IP?**
 > IP é o endereço de uma máquina.
@@ -31,11 +31,12 @@ Existem IPs comuns ou muito conhecidos por conta de:
 
 Exemplos de IPs reservados e utilizados no dia a dia:
 
-- 0.0.0.0/8 ⇒ Endereço de Internet
+- 0.0.0.0/8 ⇒ Esta rede
 - 10.0.0.0/8 ⇒ RFC 1918
 - 127.0.0.1 ⇒ Endereço de Loopback (a máquina aponta para si mesma)
-- 240.0.0.0/4 ⇒ Multicast
-- 255.255.255 ⇒ Broadcast
+- 224.0.0.0/4 ⇒ Multicast
+- 240.0.0.0/4 ⇒ Reservado
+- 255.255.255.255 ⇒ Broadcast
 
 #### **Classificação de IP:**
 
@@ -65,7 +66,7 @@ Ex:
 - **10**.0.0.0/8 ⇒ Classe A
 - **127**.0.0.1 ⇒ Classe A
 - **240**.0.0.0/4 ⇒ Classe E
-- **255**.255.255 ⇒ Classe E
+- **255**.255.255.255 ⇒ Classe E
 
 <aside>
 💡 **Obs.:** 255 é o limite máximo para alocação de máquinas.
@@ -73,7 +74,7 @@ Ex:
 
 #### **Máscara**
 
-O roteador utiliza a máscara para identificar e separar o que é endereço e o que é IP, sendo a máscara sobreposta ao IP.
+O roteador utiliza a máscara para identificar e separar qual parte do IP é da rede e qual é da máquina, sendo a máscara sobreposta ao IP.
 
 **Máscaras:**
 
@@ -96,12 +97,12 @@ Pacotes = 📦
 
 > **Restritos:**
 > 127.0.0.0
-> 169.0.0.0
+> 169.254.0.0
 
 **Internos (privados):**
 
-- 10.0.0/8
-- 172.168.0.0/12
+- 10.0.0.0/8
+- 172.16.0.0/12
 - 192.168.0.0/16
 
 > **APIPA (Automatic Private IP Addressing):**
@@ -119,5 +120,5 @@ APIPA é uma funcionalidade do Windows que permite a um computador atribuir auto
 
 - Rede B ⇒ 11 Mbps 2,4 GHz
 - Rede G ⇒ 54 Mbps 2,4 GHz
-- Rede N ⇒ 100 Mbps 2,4 GHz
-- Rede AC ⇒ 13 Gbps 2,4 GHz ou 5,5 GHz
+- Rede N ⇒ até 450 Mbps 2,4 GHz ou 5 GHz
+- Rede AC ⇒ até 1,73 Gbps 5 GHz

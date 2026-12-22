@@ -14,7 +14,7 @@ Utilizar o GIMP, software de tratamento de imagens gratuito e open source, para 
 
 ## Adicionar Imagens ao Site:
 
-Podemos adicionar imagens ao site com o seguinte código: `<img src="caminho, nome ou link" alt="descrição da imagen">`
+Podemos adicionar imagens ao site com o seguinte código: `<img src="caminho, nome ou link" alt="descrição da imagem">`
 
 ## Exemplo com o código da aula:
 
@@ -48,7 +48,7 @@ Podemos adicionar imagens ao site com o seguinte código: `<img src="caminho, no
 
 É possível adicionar imagens ao site adicionando o arquivo .png na pasta onde está localizado o arquivo .html, em seguida digitamos ''img'' e pressionamos a tecla enter (o código é gerado automaticamente).
 
--   obs.: basta posicionar o cursor entre as aspas após "src" e apertar a tecla "ctrl + espaço", os arquivos irão aparecer para o o preenchimento automático.
+-   obs.: basta posicionar o cursor entre as aspas após "src" e apertar a tecla "ctrl + espaço", os arquivos irão aparecer para o preenchimento automático.
 
 Podemos preencher com:
 
@@ -71,10 +71,10 @@ O ícone pode ser adicionado ao site com o seguinte código acima do title:
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-<link rel="shortcut icon" href="Dolphin.ico" type="image/x-icon">
+        <link rel="shortcut icon" href="Dolphin.ico" type="image/x-icon">
 
-    <title>Teste favicon</title>
+        <title>Teste favicon</title>
+    </head>
 
 ```
 
