@@ -7,12 +7,15 @@ hide_table_of_contents: true
 
 import { Icon } from '@iconify/react'
 import social from '@site/data/social'
+import Timeline, { TimelineItem } from '@site/src/components/Timeline'
 
 # Olá 👋, eu sou Eliziane.
 
 - 👩🏻 Formada em Engenharia de Software pela UniFil em 2025 e, desde 2026, estudante da pós-graduação em Ciência de Dados na UTFPR.
 
-- 🐛 Tenho experiência com atendimento de chamados e estou na jornada de aprendizado com Ciência de Dados.
+- 🎲 Trabalho com Engenharia de Dados, construindo e mantendo pipelines com Python, SQL e dbt. Gosto de investigar a causa dos erros e cuidar da qualidade dos dados.
+
+- 🤖 Gosto de estudar Inteligência Artificial e criar aplicações com Machine Learning e NLP (processamento de linguagem natural).
 
 - 🤯 Busco aprender novas tecnologias, resolver problemas e escrever códigos eficientes.
 
@@ -20,49 +23,71 @@ import social from '@site/data/social'
 
 ### Minha jornada no mundo do trabalho
 
-#### 🧵 NKF Confecções e ADAMA BRASIL: Jovem Aprendiz
+<Timeline>
 
-Comecei minha jornada depois do ensino médio, quando iniciei como Jovem Aprendiz de produção em uma empresa chamada NKF Confecções, que fabrica peças para marcas como Hering, C&A e Renner. Mais tarde, passei no processo seletivo para Jovem Aprendiz na ADAMA BRASIL, onde atuei como aprendiz de qualidade no laboratório durante seis meses. Nesse tempo, realizei atividades como controle de documentos, procedimentos e ensaios no Laboratório de Controle de Qualidade e BPL, sempre seguindo normas de formatação como ISO, NBR, ABNT, entre outras.
+<TimelineItem date="Depois do ensino médio" icon="🧵" title="Jovem Aprendiz de produção" place="NKF Confecções">
+
+Comecei minha jornada depois do ensino médio, quando iniciei como Jovem Aprendiz de produção em uma empresa chamada NKF Confecções, que fabrica peças para marcas como Hering, C&A e Renner.
+
+</TimelineItem>
+
+<TimelineItem date="Março de 2023 a março de 2024" icon="🔬" title="Jovem Aprendiz" place="ADAMA BRASIL">
+
+Mais tarde, passei no processo seletivo para Jovem Aprendiz na ADAMA BRASIL, onde atuei como aprendiz de qualidade no laboratório durante seis meses. Nesse tempo, realizei atividades como controle de documentos, procedimentos e ensaios no Laboratório de Controle de Qualidade e BPL, sempre seguindo normas de formatação como ISO, NBR, ABNT, entre outras.
 
 Nos seis meses seguintes, atuei como aprendiz no departamento de TI, realizando tarefas relacionadas à infraestrutura, como formatação de máquinas, configuração de usuários e atendimento de chamados. Também controlei o estoque e realizei o mapeamento e levantamento de requisitos do sistema de chamados. Em paralelo, fiz o curso de Técnico em Administração Industrial pelo Senai, oferecido pela Adama.
 
-#### 💻 ATUA AGRO e Synap: estagiária de TI
+</TimelineItem>
+
+<TimelineItem date="Abril a agosto de 2024" icon="💻" title="Estagiária de TI" place="ATUA AGRO e Synap">
 
 Após esse período, entrei como estagiária de TI na ATUA AGRO e, posteriormente, na Synap (Syngenta Agriculture Platform). Foram quatro meses de muito aprendizado em mais uma multinacional, onde pude atender chamados utilizando a plataforma ServiceNow, formatar máquinas, configurar usuários, fazer cotações de equipamentos de TI, pedidos de compra e notas fiscais no SAP, controlar as linhas telefônicas e realizar integração de TI com novos colaboradores.
 
-#### 🔎 Brid Soluções: estagiária de Qualidade de Dados
+</TimelineItem>
 
-*Agosto de 2024 a agosto de 2025*
+<TimelineItem date="Agosto de 2024 a agosto de 2025" icon="🔎" title="Estagiária de Qualidade de Dados" place="Brid Soluções">
 
 Depois desses quatro meses, passei no processo seletivo para estagiária de Qualidade de Dados na Brid Soluções, onde realmente comecei a trabalhar com a área da tecnologia que me interessava. Cuidei da manutenção das rotinas de extração de dados: acessei servidores para investigar e resolver problemas, renovei conexões ODBC com diferentes bancos de dados e fiz ajustes em scripts Qlik. Também instalei sistemas e bancos de dados, realizei configurações em casos de migração e fiz testes de conferência de dados.
 
-#### 🚀 Brid Soluções: trainee
+</TimelineItem>
 
-*Agosto de 2025 até hoje*
+<TimelineItem date="Agosto de 2025 até hoje" icon="🚀" title="Trainee" place="Brid Soluções" defaultOpen>
 
-Depois do estágio, passei para trainee e hoje trabalho com Engenharia de Dados. Ajudei a modernizar uma plataforma analítica, migrando fluxos antigos para código em Python e dbt, com o Apache Airflow organizando as execuções. Também desenvolvo e mantenho processos de ETL/ELT, investigo a causa dos erros e resolvo problemas para manter a qualidade dos dados. Assim, tenho aprendido mais sobre essas ferramentas e a linguagem Python, além de configurar o ambiente com Docker.
+Depois do estágio, passei para trainee e hoje trabalho com Engenharia de Dados. Ajudei a modernizar uma plataforma analítica, migrando fluxos antigos do Alteryx para código em Python e dbt, com o Apache Airflow organizando as execuções. Também desenvolvo e mantenho processos de ETL/ELT, investigo a causa dos erros e resolvo problemas para manter a qualidade dos dados. Assim, tenho aprendido mais sobre essas ferramentas e a linguagem Python, além de configurar o ambiente com Docker.
 
-📌 Meu foco agora é aprender mais sobre Python, Spark e dados!
+</TimelineItem>
 
-### Meus interesses
+<TimelineItem date="2025" icon="🎓" title="Formatura em Engenharia de Software" place="UniFil">
 
-- **Habilidades manuais**: Sempre gostei de aprender novos instrumentos! Até o momento aprendi clarinete, teclado e violino. Qual será o próximo? 🤔.
-- **No tempo livre**: Gosto de ler livros desde a infância. Tenho interesse em diversos gêneros, mas a ficção científica tem um lugar especial na minha estante. 📚
+Concluí o Bacharelado em Engenharia de Software.
 
-> "frase futura"
+</TimelineItem>
 
+<TimelineItem date="2026 até hoje" icon="📚" title="Pós-graduação em Ciência de Dados" place="UTFPR">
+
+Comecei a pós-graduação em Ciência de Dados, que estou cursando.
+
+</TimelineItem>
+
+</Timeline>
+
+📌 Meu foco agora é aprender mais sobre dbt e Ciência de Dados!
 
 ### O que eu sei fazer
 
-- SQL e Banco de Dados (Oracle, Firebird, MongoDB, Process SQL)
+- **Linguagens**: Python e SQL
 
-- Qlik e análise de dados
+- **Engenharia de Dados**: pipelines de ETL/ELT, dbt e Apache Airflow
 
-- Python para análise de dados e automação
+- **Bancos de dados**: Amazon Redshift, PostgreSQL e MySQL
 
-- Infraestrutura e suporte em TI
+- **Nuvem e containers**: AWS, Docker e Kubernetes
 
-- ServiceNow e gestão de chamados
+- **Desenvolvimento web**: Java, Spring Boot e Angular
+
+- **Infraestrutura e suporte em TI**
+
+- **Estudando agora**: dbt, Ciência de Dados, Machine Learning, NLP, Spark e Delta Lake
 
 ### Contato
 
@@ -74,6 +99,15 @@ Depois do estágio, passei para trainee e hoje trabalho com Engenharia de Dados.
   <Icon icon="ri:mail-open-line" width="20" height="20" />
   <a href={social.email.href} target="_blank">eliziane.com.br@gmail.com</a>
 </p>
+
+### Meus interesses
+
+- **Habilidades manuais**: Sempre gostei de aprender novos instrumentos! Até o momento aprendi clarinete, teclado e violino, e agora estou aprendendo a tocar guitarra 🎸. Qual será o próximo? 🤔
+- **No tempo livre**: Gosto de ler livros desde a infância. Tenho interesse em diversos gêneros, mas os clássicos têm um lugar especial na minha estante. 📚
+
+> Mestre não é quem sempre ensina, mas quem de repente aprende.
+>
+> <footer>Guimarães Rosa, *Grande Sertão: Veredas*</footer>
 
 ---
 
