@@ -20,7 +20,12 @@
   text-decoration: underline;
 }
 
+.headings {
+  display: none;
+}
+
 .timeline .list {
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -36,12 +41,12 @@
   padding-bottom: 0;
 }
 
-/* A linha liga o ícone desta etapa ao da próxima. */
-.item:not(:last-child)::before {
+/* Uma linha por coluna. No celular há só a primeira. */
+.list::before {
   content: '';
   position: absolute;
   top: 0.5rem;
-  bottom: -0.5rem;
+  bottom: 0;
   left: calc(var(--timeline-icon) / 2 - 1px);
   width: 2px;
   background: var(--ifm-border-color);
@@ -49,6 +54,7 @@
 
 .icon {
   position: absolute;
+  z-index: 1;
   top: 0.5rem;
   left: 0;
   display: grid;
@@ -129,6 +135,56 @@ details[open] > .summary::after {
 
 .content > :last-child {
   margin-bottom: 0.5rem;
+}
+
+/* Trabalho e estudos lado a lado. O bloco passa da largura do texto para caber as duas colunas. */
+@media (min-width: 700px) {
+  .timeline {
+    --timeline-gap: 2rem;
+    --timeline-width: min(920px, 100vw - 4rem);
+
+    width: var(--timeline-width);
+    margin-left: calc((100% - var(--timeline-width)) / 2);
+  }
+
+  .headings,
+  .timeline .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--timeline-gap);
+  }
+
+  .headings {
+    margin-bottom: 0.75rem;
+    color: var(--ifm-heading-color);
+    font-weight: 600;
+  }
+
+  .item {
+    grid-row: var(--timeline-row);
+  }
+
+  .item[data-kind='work'] {
+    grid-column: 1;
+  }
+
+  .item[data-kind='study'] {
+    grid-column: 2;
+  }
+
+  .list::after {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0;
+    left: calc(50% + var(--timeline-gap) / 2 + var(--timeline-icon) / 2 - 1px);
+    width: 2px;
+    background: var(--ifm-border-color);
+  }
+
+  .kind {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
