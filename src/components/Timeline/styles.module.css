@@ -1,32 +1,7 @@
-.timeline {
-  --timeline-icon: 40px;
+.timeline.timeline {
+  --timeline-dot: 12px;
 
-  margin-bottom: 2rem;
-}
-
-.toggleAll {
-  display: block;
-  margin: 0 0 0.5rem auto;
-  padding: 0.25rem 0.5rem;
-  border: 0;
-  background: none;
-  color: var(--ifm-color-primary);
-  font: inherit;
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
-.toggleAll:hover {
-  text-decoration: underline;
-}
-
-.headings {
-  display: none;
-}
-
-.timeline .list {
-  position: relative;
-  margin: 0;
+  margin: 0 0 2rem;
   padding: 0;
   list-style: none;
 }
@@ -34,52 +9,78 @@
 .timeline .item {
   position: relative;
   margin: 0;
-  padding: 0 0 1rem calc(var(--timeline-icon) + 1rem);
+  padding: 0 0 1.75rem 2rem;
 }
 
 .timeline .item:last-child {
   padding-bottom: 0;
 }
 
-/* Uma linha por coluna. No celular há só a primeira. */
-.list::before {
+/* A linha vai do ponto desta etapa até o ponto da próxima. */
+.item:not(:last-child)::before {
   content: '';
   position: absolute;
-  top: 0.5rem;
-  bottom: 0;
-  left: calc(var(--timeline-icon) / 2 - 1px);
+  top: 0.8rem;
+  bottom: -0.8rem;
+  left: calc(var(--timeline-dot) / 2 - 1px);
   width: 2px;
   background: var(--ifm-border-color);
 }
 
-.icon {
+.item::after {
+  content: '';
   position: absolute;
-  z-index: 1;
-  top: 0.5rem;
+  top: 0.4rem;
   left: 0;
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: var(--timeline-icon);
-  height: var(--timeline-icon);
-  border: 2px solid var(--ifm-border-color);
+  width: var(--timeline-dot);
+  height: var(--timeline-dot);
   border-radius: 50%;
-  background: var(--content-background);
-  font-size: 1.1rem;
-  line-height: 1;
-  transition: border-color 0.2s;
+  background: var(--ifm-color-primary);
 }
 
-.item:has(details[open]) .icon {
-  border-color: var(--ifm-color-primary);
+.item .date,
+.item .title,
+.item .place {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.date,
+.place {
+  color: var(--ifm-secondary-text-color);
+  font-size: 0.9rem;
+}
+
+.title {
+  color: var(--ifm-heading-color);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0 0.5rem;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  color: var(--ifm-color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tag[data-tag='Estudo'] {
+  color: #0b7a75;
+}
+
+html[data-theme='dark'] .tag[data-tag='Estudo'] {
+  color: #4fd1c5;
 }
 
 .summary {
-  position: relative;
-  display: block;
-  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
-  border-radius: 8px;
-  line-height: 1.4;
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: var(--ifm-color-primary);
+  font-size: 0.9rem;
   cursor: pointer;
   list-style: none;
 }
@@ -89,107 +90,14 @@
 }
 
 .summary:hover {
-  background: color-mix(in srgb, var(--ifm-color-primary) 8%, transparent);
+  text-decoration: underline;
 }
 
-/* Seta que indica se a etapa está aberta. */
-.summary::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 1rem;
-  width: 8px;
-  height: 8px;
-  margin-top: -6px;
-  border-right: 2px solid var(--ifm-color-primary);
-  border-bottom: 2px solid var(--ifm-color-primary);
-  transform: rotate(45deg);
-  transition: transform 0.2s;
+.details[open] .more,
+.details:not([open]) .less {
+  display: none;
 }
 
-details[open] > .summary::after {
-  margin-top: -2px;
-  transform: rotate(-135deg);
-}
-
-.date,
-.title,
-.place {
-  display: block;
-}
-
-.date,
-.place {
-  color: var(--ifm-secondary-text-color);
-  font-size: 0.875rem;
-}
-
-.title {
-  color: var(--ifm-heading-color);
-  font-weight: 600;
-}
-
-.content {
-  padding: 0.5rem 0.75rem 0;
-}
-
-.content > :last-child {
-  margin-bottom: 0.5rem;
-}
-
-/* Trabalho e estudos lado a lado. O bloco passa da largura do texto para caber as duas colunas. */
-@media (min-width: 700px) {
-  .timeline {
-    --timeline-gap: 2rem;
-    --timeline-width: min(920px, 100vw - 4rem);
-
-    width: var(--timeline-width);
-    margin-left: calc((100% - var(--timeline-width)) / 2);
-  }
-
-  .headings,
-  .timeline .list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--timeline-gap);
-  }
-
-  .headings {
-    margin-bottom: 0.75rem;
-    color: var(--ifm-heading-color);
-    font-weight: 600;
-  }
-
-  .item {
-    grid-row: var(--timeline-row);
-  }
-
-  .item[data-kind='work'] {
-    grid-column: 1;
-  }
-
-  .item[data-kind='study'] {
-    grid-column: 2;
-  }
-
-  .list::after {
-    content: '';
-    position: absolute;
-    top: 0.5rem;
-    bottom: 0;
-    left: calc(50% + var(--timeline-gap) / 2 + var(--timeline-icon) / 2 - 1px);
-    width: 2px;
-    background: var(--ifm-border-color);
-  }
-
-  .kind {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .icon,
-  .summary::after {
-    transition: none;
-  }
+.details > :last-child {
+  margin-bottom: 0;
 }
